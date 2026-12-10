@@ -54,7 +54,8 @@ jobs:
         run: |
           if git ls-remote --exit-code --heads origin "$DRAFT_BRANCH" > /dev/null; then
             git fetch --depth=1 origin "$DRAFT_BRANCH"
-            git show FETCH_HEAD:openapi.yaml > "$RUNNER_TEMP/draft-openapi.yaml"
+            mkdir -p "$RUNNER_TEMP/draft"
+            git archive FETCH_HEAD openapi.yaml docs | tar -x -C "$RUNNER_TEMP/draft"
             echo "exists=true" >> "$GITHUB_OUTPUT"
           else
             echo "exists=false" >> "$GITHUB_OUTPUT"
@@ -63,8 +64,8 @@ jobs:
       - name: Build draft page
         if: steps.draft.outputs.exists == 'true'
         run: |
-          npx redocly lint "$RUNNER_TEMP/draft-openapi.yaml"
-          npx redocly build-docs "$RUNNER_TEMP/draft-openapi.yaml" -t docs/index-dev-banner.html -o dist/draft/index.html
+          npx redocly lint "$RUNNER_TEMP/draft/openapi.yaml"
+          npx redocly build-docs "$RUNNER_TEMP/draft/openapi.yaml" -t docs/index-dev-banner.html -o dist/draft/index.html
           cp docs/*.png docs/*.svg dist/draft/
 
       - name: Build draft redirect
