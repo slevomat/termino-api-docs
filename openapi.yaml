@@ -14,7 +14,7 @@ info:
     #### Core Functions of the API Include:
      - synchronization of hotel structure (room types and rooms) from CM/PMS to Termino or the other way around
      - synchronization of available capacities (free rooms) from CM/PMS to Termino
-     - synchronization of rates, prices and booking restrictions (stop sale, closed departure/arrival, MLOS)
+     - synchronization of rates, prices and booking restrictions (stop sale, closed departure/arrival, MLOS, minimal advance booking days)
      - issuing reservations from Termino to CM/PMS
      - bi-directional editing and canceling of reservations created from Termino
 
@@ -182,6 +182,9 @@ info:
 
     ### 2026
     
+    #### 10. 12. 2026
+     - Added `minimalAdvanceBookingDays` booking restriction to [BookingRestriction](#tag/schemas) - bookings starting in given interval have to be made at least this many days before the stay start date.
+
     #### 4. 3. 2026
      - Fixed discrepancy between money representation in planning and reservation data. All prices is now represented as decimal strings with dot as decimal separator (e.g., "100.00" for one hundred).
 
@@ -342,7 +345,7 @@ paths:
       summary: "Planning"
       description: >
 
-        Synchronizing available rooms, prices and booking restrictions (stop sale, closed arrival/departure, minimal length of stay)
+        Synchronizing available rooms, prices and booking restrictions (stop sale, closed arrival/departure, minimal length of stay, minimal advance booking days)
         Usage:
          - called when new hotel is registered
          - periodical synchronization of available space, prices and restrictions unless push endpoint is used
@@ -726,7 +729,7 @@ paths:
         - Termino endpoints
       summary: "Capacities & planning (push)"
       description: >
-        Planning update of available capacities, booking restrictions (stop sale, closed arrival, closed departure, minimal length of stay), rateplans and prices.
+        Planning update of available capacities, booking restrictions (stop sale, closed arrival, closed departure, minimal length of stay, minimal advance booking days), rateplans and prices.
 
 
         Granular updates are supported - you can include only availability, only rates, or both in the update. Similarly, rates update may include either prices or restrictions or both. Unchanged data should be omitted in the request.
@@ -1400,6 +1403,12 @@ components:
           default: null
           minimum: 0
           description: "Bookings starting in given interval have to have this maximal length of stay. Null value means unlimited length of stay, 0 has same effect as closed for arrival."
+        minimalAdvanceBookingDays:
+          type: integer
+          nullable: true
+          default: null
+          minimum: 0
+          description: "Bookings starting in given interval have to be made at least this many days before the stay start date. Null or 0 means no advance booking restriction."
 
     PlanningUpdate:
       type: "object"
