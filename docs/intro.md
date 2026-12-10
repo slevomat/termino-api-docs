@@ -1,4 +1,4 @@
-This document outlines the API of [Termino](https://www.termino.eu), utilized by Slevomat.cz, s.ro. to enable the sale of online bookings on [Slevomat.cz](https://www.slevomat.cz) and [Zlavomat.sk](https://www.zlavomat.sk).
+This document outlines the API of [Termino](https://www.termino.eu), utilized by Slevomat Group a.s. to enable the sale of online bookings on [Slevomat.cz](https://www.slevomat.cz) and [Zlavomat.sk](https://www.zlavomat.sk).
 
 This API is used for connecting channel management (CM) and property management systems (PMS).
 
