@@ -9,6 +9,12 @@ This API is used for connecting channel management (CM) and property management 
  - issuing reservations from Termino to CM/PMS
  - bi-directional editing and canceling of reservations created from Termino
 
+<div class="before-you-start">
+  <p class="title">⚠️ Before you start</p>
+  <p>If you are considering an integration with the Termino API, please <a href="mailto:rezervace@slevomat.cz"><strong>contact us</strong></a> before starting the implementation to discuss your use case, integration scope and technical requirements.</p>
+  <p>All integrations are subject to <strong>prior approval</strong>. API credentials are issued as part of the onboarding process.</p>
+</div>
+
 ## 👋 Basics
 
 ### API Structure
