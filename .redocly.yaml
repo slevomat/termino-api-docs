@@ -1,5 +1,11 @@
+extends:
+  - recommended
 rules:
   no-unused-components: warn
+  # accessToken is sent in the request body, which securitySchemes cannot describe
+  security-defined: off
+  # partner endpoints use a placeholder server URL on purpose
+  no-server-example.com: off
 apis:
   main:
     root: openapi.yaml
