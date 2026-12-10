@@ -484,6 +484,7 @@ paths:
                     contact:
                       name: "John Doe"
                       phone: "+420123456789"
+                      email: "john.doe@example.com"
       responses:
         200:
           description: "Successful response"
