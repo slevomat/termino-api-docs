@@ -211,6 +211,9 @@ info:
     #### 9. 1. 2020
      - Initial release
 
+  license:
+    name: MIT
+    url: "https://opensource.org/licenses/MIT"
 tags:
   - name: Termino endpoints
     description: >
@@ -246,27 +249,21 @@ paths:
               type: object
               properties:
                 accessToken:
-                  type: string
-                  description: "Access token for authorization"
-                  example: "aa5ae844-051c-4d30-9c67-54b70c99b580"
+                  $ref: "#/components/schemas/AccessToken"
                 hotelId:
-                  oneOf:
-                    - type: string
-                    - type: integer
-                  description: "Your hotel id"
-                  example: "123456"
+                  $ref: "#/components/schemas/HotelId"
               required:
                 - accessToken
                 - hotelId
       responses:
-        200:
+        "200":
           description: "OK"
           content:
             application/json:
               schema:
                 $ref: "#/components/schemas/HotelInfo"
 
-        400:
+        "400":
           description: "Expected error"
           content:
             application/json:
@@ -304,13 +301,9 @@ paths:
                 - "interval"
               properties:
                 accessToken:
-                  type: "string"
-                  description: "Access token to your API."
+                  $ref: "#/components/schemas/AccessToken"
                 hotelId:
-                  oneOf:
-                    - type: "string"
-                    - type: "integer"
-                  description: "Hotel id."
+                  $ref: "#/components/schemas/HotelId"
                 interval:
                   $ref: "#/components/schemas/DateInterval"
                 roomTypeIds:
@@ -321,13 +314,13 @@ paths:
                       - type: "integer"
                   description: "Requested room type ids. When not provided, return capacities for all room types of given hotel."
       responses:
-        200:
+        "200":
           description: "Successful response"
           content:
             application/json:
               schema:
                 $ref: "#/components/schemas/SuccessCapacitiesResponse"
-        400:
+        "400":
           description: "Expected error"
           content:
             application/json:
@@ -361,13 +354,9 @@ paths:
                 - "interval"
               properties:
                 accessToken:
-                  type: "string"
-                  description: "Access token to your API."
+                  $ref: "#/components/schemas/AccessToken"
                 hotelId:
-                  oneOf:
-                    - type: "string"
-                    - type: "integer"
-                  description: "Hotel id."
+                  $ref: "#/components/schemas/HotelId"
                 interval:
                   $ref: "#/components/schemas/DateInterval"
                 roomTypeIds:
@@ -378,13 +367,13 @@ paths:
                       - type: "integer"
                   description: "Requested room type ids. When not provided, return planning for all room types of given hotel."
       responses:
-        200:
+        "200":
           description: "Successful response"
           content:
             application/json:
               schema:
                 $ref: "#/components/schemas/PlanningResponse"
-        400:
+        "400":
           description: "Expected error"
           content:
             application/json:
@@ -486,14 +475,14 @@ paths:
                       phone: "+420123456789"
                       email: "john.doe@example.com"
       responses:
-        200:
+        "200":
           description: "Successful response"
           content:
             application/json:
               schema:
                 $ref: "#/components/schemas/ReservationResponse"
 
-        400:
+        "400":
           description: "Expected error"
           content:
             application/json:
@@ -531,26 +520,22 @@ paths:
                 - "reservationId"
               properties:
                 accessToken:
-                  type: "string"
-                  description: "Access token to your API."
+                  $ref: "#/components/schemas/AccessToken"
                 hotelId:
-                  oneOf:
-                    - type: "string"
-                    - type: "integer"
-                  description: "Hotel id."
+                  $ref: "#/components/schemas/HotelId"
                 reservationId:
                   oneOf:
                     - type: "string"
                     - type: "integer"
                   description: "Reservation id."
       responses:
-        200:
+        "200":
           description: "Successful response"
           content:
             application/json:
               schema:
                 $ref: "#/components/schemas/Reservation"
-        400:
+        "400":
           description: "Expected error"
           content:
             application/json:
@@ -585,13 +570,9 @@ paths:
                 - "interval"
               properties:
                 accessToken:
-                  type: "string"
-                  description: "Access token to your API."
+                  $ref: "#/components/schemas/AccessToken"
                 hotelId:
-                  oneOf:
-                    - type: "string"
-                    - type: "integer"
-                  description: "Your hotel id."
+                  $ref: "#/components/schemas/HotelId"
                 interval:
                   $ref: "#/components/schemas/DateInterval"
                 roomTypeIds:
@@ -602,13 +583,13 @@ paths:
                       - type: "integer"
                   description: "Filter occupations on given room types."
       responses:
-        200:
+        "200":
           description: "Successful response"
           content:
             application/json:
               schema:
                 $ref: "#/components/schemas/OccupationsResponse"
-        400:
+        "400":
           description: "Expected error"
           content:
             application/json:
@@ -644,21 +625,17 @@ paths:
                 - "hotelId"
               properties:
                 accessToken:
-                  type: "string"
-                  description: "Access token to your API."
+                  $ref: "#/components/schemas/AccessToken"
                 hotelId:
-                  oneOf:
-                    - type: "string"
-                    - type: "integer"
-                  description: "Hotel id."
+                  $ref: "#/components/schemas/HotelId"
       responses:
-        200:
+        "200":
           description: "Successful response"
           content:
             application/json:
               schema:
                 $ref: "#/components/schemas/SuccessResponse"
-        400:
+        "400":
           description: "Expected error"
           content:
             application/json:
@@ -696,26 +673,22 @@ paths:
                 - "occupations"
               properties:
                 accessToken:
-                  type: "string"
-                  description: "Access token to your API."
+                  $ref: "#/components/schemas/AccessToken"
                 hotelId:
-                  oneOf:
-                    - type: "string"
-                    - type: "integer"
-                  description: "Hotel id."
+                  $ref: "#/components/schemas/HotelId"
                 occupations:
                   type: "array"
                   items:
                     $ref: "#/components/schemas/Occupation"
                   description: "List of updated occupations."
       responses:
-        200:
+        "200":
           description: "Successful response"
           content:
             application/json:
               schema:
                 $ref: "#/components/schemas/SuccessResponse"
-        400:
+        "400":
           description: "Expected error"
           content:
             application/json:
@@ -746,25 +719,21 @@ paths:
                 - "hotelId"
               properties:
                 accessToken:
-                  type: "string"
-                  description: "Access token to your API."
+                  $ref: "#/components/schemas/AccessToken"
                 hotelId:
-                  oneOf:
-                    - type: "string"
-                    - type: "integer"
-                  description: "Your hotel id."
+                  $ref: "#/components/schemas/HotelId"
                 update:
                   type: "array"
                   items:
                     $ref: "#/components/schemas/PlanningUpdate"
       responses:
-        200:
+        "200":
           description: "Successful response"
           content:
             application/json:
               schema:
                 $ref: "#/components/schemas/SuccessResponse"
-        400:
+        "400":
           description: "Expected error"
           content:
             application/json:
@@ -802,26 +771,22 @@ paths:
                 - "capacities"
               properties:
                 accessToken:
-                  type: "string"
-                  description: "Access token to your API."
+                  $ref: "#/components/schemas/AccessToken"
                 hotelId:
-                  oneOf:
-                    - type: "string"
-                    - type: "integer"
-                  description: "Your hotel id."
+                  $ref: "#/components/schemas/HotelId"
                 capacities:
                   type: "array"
                   items:
                     $ref: "#/components/schemas/Capacity"
                   description: "List of updated capacities."
       responses:
-        200:
+        "200":
           description: "Successful response"
           content:
             application/json:
               schema:
                 $ref: "#/components/schemas/SuccessResponse"
-        400:
+        "400":
           description: "Expected error"
           content:
             application/json:
@@ -855,12 +820,9 @@ paths:
                 - "hotel"
               properties:
                 accessToken:
-                  type: "string"
-                  description: "Access token to your API."
+                  $ref: "#/components/schemas/AccessToken"
                 hotel:
-                  items:
-                    $ref: "#/components/schemas/Hotel"
-                  description: "Updated hotel info."
+                  $ref: "#/components/schemas/Hotel"
                 roomTypes:
                   type: "array"
                   items:
@@ -873,13 +835,13 @@ paths:
                     $ref: "#/components/schemas/RatePlan"
 
       responses:
-        200:
+        "200":
           description: "Successful response"
           content:
             application/json:
               schema:
                 $ref: "#/components/schemas/SuccessResponse"
-        400:
+        "400":
           description: "Expected error"
           content:
             application/json:
@@ -909,21 +871,17 @@ paths:
                 - "hotelId"
               properties:
                 accessToken:
-                  type: "string"
-                  description: "Access token to your API."
+                  $ref: "#/components/schemas/AccessToken"
                 hotelId:
-                  oneOf:
-                    - type: "string"
-                    - type: "integer"
-                  description: "Hotel id."
+                  $ref: "#/components/schemas/HotelId"
       responses:
-        200:
+        "200":
           description: "Successful response"
           content:
             application/json:
               schema:
                 $ref: "#/components/schemas/HotelInfo"
-        400:
+        "400":
           description: "Expected error"
           content:
             application/json:
@@ -933,6 +891,18 @@ paths:
 
 components:
   schemas:
+    AccessToken:
+      type: "string"
+      description: "Access token assigned during the API verification process. See [Authentication](#section/Security-and-Authentication)."
+      example: "aa5ae844-051c-4d30-9c67-54b70c99b580"
+
+    HotelId:
+      oneOf:
+        - type: "string"
+        - type: "integer"
+      description: "Hotel id in your system."
+      example: "123456"
+
     ErrorResponse:
       type: object
       required:
@@ -1173,11 +1143,9 @@ components:
       type: "object"
       properties:
         hotelId:
-          oneOf:
-            - type: "string"
-            - type: "integer"
+          $ref: "#/components/schemas/HotelId"
         accessToken:
-          type: "string"
+          $ref: "#/components/schemas/AccessToken"
         reservationGroup:
           $ref: "#/components/schemas/ReservationGroup"
 
@@ -1302,13 +1270,9 @@ components:
         - "reservationGroup"
       properties:
         accessToken:
-          type: "string"
-          description: "Access token to your API."
+          $ref: "#/components/schemas/AccessToken"
         hotelId:
-          oneOf:
-            - type: "string"
-            - type: "integer"
-          description: "Your hotel id."
+          $ref: "#/components/schemas/HotelId"
         reservationGroup:
           $ref: "#/components/schemas/ReservationGroup"
 
