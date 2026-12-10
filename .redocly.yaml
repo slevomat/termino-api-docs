@@ -1,8 +1,8 @@
+rules:
+  no-unused-components: warn
 apis:
   main:
     root: openapi.yaml
-    rules:
-      no-unused-components: warn
 theme:
   openapi:
     htmlTemplate: ./docs/index.html

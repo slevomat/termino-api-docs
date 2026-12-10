@@ -1,20 +1,18 @@
-# Simple workflow for deploying static content to GitHub Pages
-name: Deploy static content to Pages
+# Builds the documentation and deploys it to GitHub Pages.
+#
+#  - "/"       is built from openapi.yaml on master
+#  - "/draft/" is built from openapi.yaml on the `draft` branch (if it exists),
+#              otherwise it redirects to "/"
+#
+# Both are always built together into a single Pages artifact, so deploying
+# a draft never touches the production page and vice versa.
+name: Deploy documentation to Pages
 
 on:
-  # Runs on pushes targeting the default branch
   push:
-    branches: ["master"]
-
-  # Allows you to run this workflow manually from the Actions tab
+    branches: ["master", "draft"]
   workflow_dispatch:
-    inputs:
-      source_ref:
-        description: "Branch or tag to deploy from (default: current ref / master)"
-        required: false
-        default: ""
 
-# Sets permissions of the GITHUB_TOKEN to allow deployment to GitHub Pages
 permissions:
   contents: read
   pages: write
@@ -24,34 +22,70 @@ concurrency:
   group: "pages"
   cancel-in-progress: false
 
+env:
+  DRAFT_BRANCH: draft
+
 jobs:
-  # Single deploy job since we're just deploying
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout master
+        uses: actions/checkout@v7
+        with:
+          ref: master
+
+      - name: Setup Node
+        uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Lint
+        run: npm test
+
+      - name: Build production page
+        run: npm run build-page
+
+      - name: Fetch draft definition
+        id: draft
+        run: |
+          if git ls-remote --exit-code --heads origin "$DRAFT_BRANCH" > /dev/null; then
+            git fetch --depth=1 origin "$DRAFT_BRANCH"
+            git show FETCH_HEAD:openapi.yaml > "$RUNNER_TEMP/draft-openapi.yaml"
+            echo "exists=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "exists=false" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Build draft page
+        if: steps.draft.outputs.exists == 'true'
+        run: |
+          npx redocly lint "$RUNNER_TEMP/draft-openapi.yaml"
+          npx redocly build-docs "$RUNNER_TEMP/draft-openapi.yaml" -t docs/index-dev-banner.html -o dist/draft/index.html
+          cp docs/*.png docs/*.svg dist/draft/
+
+      - name: Build draft redirect
+        if: steps.draft.outputs.exists != 'true'
+        run: node scripts/build-draft-redirect.js
+
+      - name: Setup Pages
+        uses: actions/configure-pages@v6
+
+      - name: Upload artifact
+        uses: actions/upload-pages-artifact@v5
+        with:
+          path: './dist'
+
   deploy:
+    needs: build
+    runs-on: ubuntu-latest
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
-    runs-on: ubuntu-latest
     steps:
-      - name: Determine ref to checkout
-        id: ref
-        run: |
-          if [ "${{ github.event_name }}" = "workflow_dispatch" ] && [ -n "${{ github.event.inputs.source_ref }}" ]; then
-            echo "ref=${{ github.event.inputs.source_ref }}" >> "$GITHUB_OUTPUT"
-          else
-            # default: use the ref that triggered the workflow (master on push)
-            echo "ref=${{ github.ref_name }}" >> "$GITHUB_OUTPUT"
-          fi
-      - name: Checkout
-        uses: actions/checkout@v4
-        with:
-          ref: ${{ steps.ref.outputs.ref }}
-      - name: Setup Pages
-        uses: actions/configure-pages@v3
-      - name: Upload artifact
-        uses: actions/upload-pages-artifact@v3
-        with:
-          # Upload entire repository
-          path: './dist'
       - name: Deploy to GitHub Pages
         id: deployment
-        uses: actions/deploy-pages@v4
+        uses: actions/deploy-pages@v5
